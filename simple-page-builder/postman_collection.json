@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "Simple Page Builder API",
+    "_postman_id": "00000000-0000-0000-0000-000000000000",
+    "description": "Requests for the Simple Page Builder WordPress plugin (token + create pages).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get JWT Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"api_key\": \"{{api_key}}\",\n  \"api_secret\": \"{{api_secret}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/wp-json/pagebuilder/v1/token",
+          "host": ["{{base_url}}"],
+          "path": ["wp-json", "pagebuilder", "v1", "token"]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let jsonData;",
+              "try {",
+              "  jsonData = pm.response.json();",
+              "} catch (e) {",
+              "  jsonData = null;",
+              "}",
+              "if (jsonData && jsonData.token) {",
+              "  pm.collectionVariables.set(\"jwt_token\", jsonData.token);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Pages (JWT auth)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pages\": [\n    {\n      \"title\": \"About Us from API\",\n      \"content\": \"<p>This page was created via the Simple Page Builder API.</p>\",\n      \"slug\": \"about-us-from-api\",\n      \"status\": \"publish\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/wp-json/pagebuilder/v1/create-pages",
+          "host": ["{{base_url}}"],
+          "path": ["wp-json", "pagebuilder", "v1", "create-pages"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Pages (API key headers)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-SPB-API-KEY",
+            "value": "{{api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "X-SPB-API-SECRET",
+            "value": "{{api_secret}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pages\": [\n    {\n      \"title\": \"Contact from API\",\n      \"content\": \"<p>Contact page created via API.</p>\",\n      \"slug\": \"contact-from-api\",\n      \"status\": \"publish\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/wp-json/pagebuilder/v1/create-pages",
+          "host": ["{{base_url}}"],
+          "path": ["wp-json", "pagebuilder", "v1", "create-pages"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://simple-page-builder.local"
+    },
+    {
+      "key": "api_key",
+      "value": "YkBwtSjZwFFCb4Mjoowv8ljUB0kepx3Llgs80GA7"
+    },
+    {
+      "key": "api_secret",
+      "value": "Dx9CfLAZoS2VrPno7EeuDaNECjgNC2qr9SOYPRfkJ4o6nFnUutp54tEh3D2rjaaR"
+    },
+    {
+      "key": "jwt_token",
+      "value": ""
+    }
+  ]
+}
